@@ -1,0 +1,520 @@
+/* Vendas.css - Estilo Moderno e Otimizado */
+
+/*
+====================================
+ CONTAINER PRINCIPAL E LAYOUT
+====================================
+*/
+.vendas-container {
+    /* Define o layout principal usando Flexbox */
+    display: flex;
+    justify-content: space-between;
+    /* Alinha ao topo, pois os containers têm altura definida */
+    align-items: flex-start; 
+    height: 100vh;
+    /* Fundo escuro sutil */
+    background-color: #121212; 
+    font-family: 'Roboto', sans-serif; /* Fonte moderna */
+    padding: 20px;
+    gap: 20px; /* Espaço entre as colunas */
+    box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total */
+}
+
+/*
+====================================
+ BOTÃO VOLTAR
+====================================
+*/
+.back-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 8px 15px;
+    background-color: #3498db; /* Azul vibrante */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: background-color 0.2s, transform 0.2s;
+    z-index: 100; /* Garante que fique acima de outros elementos */
+}
+
+.back-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/*
+====================================
+ CONTÊINER DE COMANDAS (ESQUERDA)
+====================================
+*/
+.comandas-container {
+    width: 25%; /* Pouco mais largo para melhor aproveitamento */
+    display: flex;
+    flex-direction: column;
+    /* Fundo com transparência sutil e efeito 'vidro' (blur) */
+    background-color: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 15px;
+    height: calc(100vh - 40px); /* Altura total da tela menos o padding */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra elegante */
+    box-sizing: border-box;
+}
+
+.comandas-title {
+    font-size: 1.8em;
+    color: #f39c12; /* Laranja de destaque */
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    /* Linha sutil para separar o título */
+    border-bottom: 2px solid rgba(243, 156, 18, 0.3); 
+    text-align: center;
+    font-weight: 700;
+}
+
+.comandas-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Permite que a lista use o espaço restante */
+    overflow-y: auto;
+    /* Estilo da barra de rolagem (WebKit) */
+    scrollbar-width: thin;
+    scrollbar-color: #f39c12 #1e1e1e;
+}
+
+.comandas-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.comandas-list::-webkit-scrollbar-thumb {
+    background-color: #f39c12;
+    border-radius: 4px;
+}
+
+.comandas-list::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.comanda-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #ffffff;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    /* Gradiente suave */
+    background: linear-gradient(145deg, #1e1e1e, #2c3e50); 
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.comanda-item:hover {
+    background: linear-gradient(145deg, #2c3e50, #1e1e1e);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.comanda-item.selected {
+    /* Gradiente de destaque para a comanda selecionada */
+    background: linear-gradient(45deg, #2ecc71, #27ae60); 
+    color: #121212;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.6);
+}
+
+.comanda-item input[type="text"] {
+    width: 90%;
+    padding: 5px;
+    border: 1px solid #2ecc71;
+    border-radius: 5px;
+    font-size: 1em;
+    text-align: center;
+    background-color: #ffffff;
+    color: #121212;
+}
+
+.adicionar-comanda-button {
+    font-size: 1.1em;
+    font-weight: 700;
+    padding: 12px 10px;
+    background-color: #f39c12; /* Laranja de destaque */
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+}
+
+.adicionar-comanda-button:hover {
+    background-color: #e67e22;
+    transform: scale(1.02);
+}
+
+/*
+====================================
+ CONTÊINER DE ITENS (DIREITA)
+====================================
+*/
+.itens-comanda-container {
+    width: 75%; /* Mais espaço para os itens */
+    display: flex;
+    flex-direction: column;
+    /* Fundo com transparência sutil e efeito 'vidro' (blur) */
+    background-color: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 20px;
+    height: calc(100vh - 40px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+.itens-comanda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Alinhamento ao topo para melhor disposição */
+    width: 100%;
+    margin-bottom: 20px;
+    /* Cria 3 colunas para Observação, Título e Botão Adicionar */
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; 
+    gap: 15px;
+}
+
+.itens-comanda-header > div {
+    /* Estilo para a área de Observação */
+    grid-column: 1 / 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.itens-comanda-title {
+    grid-column: 2 / 3;
+    font-size: 2.1em;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    align-self: center; /* Centraliza verticalmente no grid */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.adicionar-item-button {
+    grid-column: 3 / 4;
+    padding: 10px 20px;
+    background-color: #2ecc71; /* Verde de Adicionar */
+    border: none;
+    align-self: center; /* Centraliza verticalmente no grid */
+    justify-self: end; /* Alinha à direita no grid */
+    width: 170px;
+    height: 60px;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+}
+
+.adicionar-item-button:disabled {
+    background-color: #3f5f4a;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.adicionar-item-button:hover:not(:disabled) {
+    background-color: #27ae60;
+    transform: scale(1.05);
+}
+
+/* Campos de Observação */
+.itens-comanda-container label {
+    font-size: 1.1em;
+    color: #f39c12;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.itens-comanda-container textarea {
+    font-size: 0.9em;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid #f39c12;
+    border-radius: 8px;
+    padding: 8px;
+    width: 100%;
+    height: 70px;
+    resize: none; /* Desabilita o resize para manter o layout */
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+    transition: border-color 0.2s;
+}
+
+.itens-comanda-container textarea:focus {
+    border-color: #2ecc71;
+    outline: none;
+    box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+}
+
+
+/*
+====================================
+ LISTA DE ITENS
+====================================
+*/
+.itens-comanda-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Estilo da barra de rolagem (WebKit) */
+    scrollbar-width: thin;
+    scrollbar-color: #3498db #1e1e1e;
+}
+
+.itens-comanda-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.itens-comanda-list::-webkit-scrollbar-thumb {
+    background-color: #3498db;
+    border-radius: 4px;
+}
+
+.itens-comanda-list::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.item-comanda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    font-size: 1.1em;
+    color: #ecf0f1; /* Texto claro */
+    /* Fundo escuro para contraste */
+    background-color: #2c3e50; 
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.item-comanda:hover {
+    background-color: #34495e;
+}
+
+.item-comanda.selected {
+    /* Destaque para o item selecionado */
+    background: linear-gradient(90deg, #f39c12, #e67e22); 
+    color: #121212;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.6);
+}
+
+.item-comanda span {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.item-comanda p {
+    font-size: 0.8em;
+    color: #bdc3c7;
+    margin: 5px 0 0 0;
+    padding-left: 10px;
+    font-style: italic;
+}
+
+.item-comanda.selected p {
+    color: #444; /* Cor mais escura para observação em item selecionado */
+}
+
+.item-comanda > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.item-comanda button {
+    padding: 0;
+    width: 35px;
+    height: 35px;
+    line-height: 35px; /* Centraliza o texto */
+    color: white;
+    background-color: #2ecc71;
+    border: none;
+    border-radius: 50%; /* Botões circulares */
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.item-comanda button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.menos button {
+    background-color: #e74c3c; /* Vermelho para decremento */
+}
+
+.menos button:hover {
+    background-color: #c0392b;
+}
+
+/*
+====================================
+ CONTAINER DE TOTALS E AÇÕES
+====================================
+*/
+.total-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separador sutil */
+    gap: 15px;
+}
+
+.total-container > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 1.2em;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.total-container > div label {
+    font-size: 1em;
+    color: #bdc3c7; /* Cinza claro para labels */
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.total-container span {
+    font-size: 1.5em; /* Valor em destaque */
+    font-weight: 700;
+    color: #2ecc71; /* Verde para Total e Troco */
+}
+
+/* Cor diferente para o label de Total para destaque */
+.total-container > div:first-child label { 
+    color: #2ecc71;
+}
+
+.total-container input {
+    width: 80%;
+    padding: 5px 10px;
+    font-size: 1em;
+    color: #121212;
+    border: 1px solid #3498db;
+    border-radius: 5px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Botões de Ação Final */
+.imprimir-comanda-button,
+.fechar-comanda-button,
+.total-container .adicionar-item-button { /* Reutilizando o estilo do botão Adicionar Item para o Dividir Comanda */
+    width: 150px;
+    height: 50px;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: 700;
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.imprimir-comanda-button {
+    background-color: #3498db; /* Azul para Imprimir */
+}
+
+.imprimir-comanda-button:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+.fechar-comanda-button {
+    background-color: #e74c3c; /* Vermelho para Fechar */
+}
+
+.fechar-comanda-button:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Ajuste para o botão Dividir Comanda no total-container */
+.total-container .adicionar-item-button {
+    background-color: #9b59b6; /* Roxo para Dividir */
+    box-shadow: 0 4px 10px rgba(155, 89, 182, 0.4);
+    width: 150px;
+}
+
+.total-container .adicionar-item-button:hover:not(:disabled) {
+    background-color: #8e44ad;
+    transform: scale(1.05);
+}
+
+/*
+====================================
+ MENSAGEM DE ERRO
+====================================
+*/
+.mensagem-erro {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f44336;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    z-index: 9999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1em;
+    box-shadow: 0 0 20px rgba(244, 67, 54, 0.8);
+    border: 2px solid white;
+}
+
+.mensagem-erro button {
+    position: static; /* Remove o posicionamento absoluto */
+    margin-left: 15px;
+    background: none;
+    border: 1px solid white;
+    border-radius: 5px;
+    color: white;
+    padding: 5px 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.mensagem-erro button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}

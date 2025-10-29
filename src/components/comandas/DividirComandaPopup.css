@@ -1,0 +1,147 @@
+.dividir-popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.dividir-popup-content {
+  background: #fff;
+  border-radius: 20px;
+  width: 700px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+
+.dividir-itens-lista {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 20px;
+}
+
+.dividir-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.dividir-item .info {
+  flex: 1;
+}
+
+.dividir-item input {
+  width: 60px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-left: 15px;
+}
+
+.Divobs {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.dividir-rodape {
+  border-top: 1px solid #ddd;
+  padding: 16px 20px;
+  background-color: #fafafa;
+}
+
+.dividir-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.div-total{
+color: #09b14f;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+font-size: 1.3em;
+}
+.div-troco{
+color: #b10909;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+font-size: 1.3em;
+}
+
+.dividir-resumo div {
+  display: flex;
+  flex-direction: column;
+}
+
+.dividir-resumo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dividir-resumo input,
+.dividir-resumo select {
+  padding: 6px;
+  width: 120px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.dividir-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.DIVtitulo {
+  text-align: center;
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f7f7f7;
+  font-size: 1.4rem;
+}
+
+.DIVbtn-cancelar,
+.DIVbtn-confirmar {
+  padding: 10px 18px;
+  border: none;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.DIVbtn-cancelar {
+  background: #e74c3c;
+  color: white;
+}
+
+.DIVbtn-cancelar:hover {
+  background: #c0392b;
+}
+
+.DIVbtn-confirmar {
+  background: #2ecc71;
+  color: white;
+}
+
+.DIVbtn-confirmar:hover {
+  background: #27ae60;
+}
+.div-subtotal {
+  color: #333;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 1.2em;
+}
+

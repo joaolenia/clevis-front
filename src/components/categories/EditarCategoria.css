@@ -1,0 +1,92 @@
+.popup-overlay-cat-edit {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-container-cat-edit {
+    background-color: #fcfcfc;
+    padding: 20px;
+    border-radius: 8px;
+    width: 30%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.popup-header-cat-edit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-header-cat-edit h3 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-button-cat-edit {
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    cursor: pointer;
+    color: #333;
+}
+
+.input-container-cat-edit {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-container-cat-edit label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.input-container-cat-edit input {
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+.input-container-cat-edit input:focus {
+    border-color: #007bff;
+}
+
+.button-container-cat-edit {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.save-cat-edit {
+    margin-top: 20px;
+    background-color: #28a745;
+    color: white;
+}
+
+.save-cat-edit:hover {
+    background-color: #0cd738;
+}
+
+.delete-cat-edit {
+    margin-top: 20px;
+    background-color: #d80606;
+    color: white;
+}
+
+.delete-cat-edit:hover {
+    background-color: #d70c0c;
+}

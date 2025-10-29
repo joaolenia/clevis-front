@@ -1,0 +1,101 @@
+.exc-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.exc-popup-container {
+    background-color: #f8f0f0;
+    padding: 20px;
+    border-radius: 8px;
+    width: 40%;
+    min-width: 350px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 300px;
+}
+
+.exc-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exc-popup-header h3 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: #e10017;
+}
+
+.exc-close-button {
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    cursor: pointer;
+    color: #333;
+}
+
+.exc-popup-body {
+    font-size: 1.2rem;
+    color: #333;
+    text-align: center;
+}
+
+.exc-password-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.exc-error-message {
+    color: red;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.exc-popup-footer {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+
+.exc-confirm-button,
+.exc-cancel-button {
+    padding: 10px 20px;
+    font-size: 1.3rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.exc-confirm-button {
+    background-color: #ee0018;
+    color: white;
+}
+
+.exc-confirm-button:hover {
+    background-color: #c82333;
+}
+
+.exc-cancel-button {
+    background-color: #3fca20;
+    color: white;
+}
+
+.exc-cancel-button:hover {
+    background-color: #5a6268;
+}

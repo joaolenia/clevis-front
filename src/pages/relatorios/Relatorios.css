@@ -1,0 +1,216 @@
+    .produtos-container-rel {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        height: 100vh;
+        background-color: rgb(9, 9, 9);
+        font-family: 'Arial', sans-serif;
+        padding: 0 20px;
+        align-items: center;
+    }
+
+    .products-title-rel {
+        position: absolute;
+        top: 0.1%;
+        left: 45%;
+        padding: 5px 10px;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 3em;
+    }
+    
+    .back-button {
+        position: absolute;
+        top: 1px;
+        left: 15px;
+        padding: 5px 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 20px;
+    }
+    
+    .back-button:hover {
+        background-color: #0056b3;
+    }
+    
+    .categories-container-rel {
+        width: 22%;
+        display: flex;
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 20px;
+        height: 80%;
+        position: relative;
+    }
+    
+    .categories-title-rel {
+        font-size: 1.6em;
+        color: #f39c12;
+        margin-bottom: 20px;
+        position: sticky;
+        top: 20px;
+        z-index: 10;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .data-filtro-input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 5px;
+        background-color: #333;
+        color: white;
+    }
+    
+    .products-container-rel {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 20px;
+        height: 80%;
+        overflow-y: auto;
+        position: relative; /* Posicionamento do container */
+    }
+    
+
+    
+    .products-list-rel {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .product-card-rel {
+        position: relative;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        padding: 5px;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    
+    .product-info-rel {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .product-name-rel {
+        font-size: 1.1em;
+        font-weight: bold;
+        color: white;
+    }
+    
+    .product-price-rel {
+        font-size: 1.1em;
+        color: #00df13;
+    }
+
+    .product-payment-rel {
+        font-size: 1.1em;
+        color: white
+
+    }
+    .product-change-rel {
+        font-size: 1.1em;
+        color: white
+
+    }
+    .product-discount-rel {
+        font-size: 1.1em;
+        color: white
+    }
+    .extras-button-rel {
+        padding: 10px 15px;
+        background-color: #f39c12;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    
+    .extras-button-rel:hover {
+        background-color: #e67e22;
+    }
+    
+    .product-items-list {
+        margin-top: 10px;
+    }
+    
+    .category-item-rel p {
+        margin-top: 5px; /* Adiciona um espaçamento acima das observações */
+        font-size: 1em; /* Ajusta o tamanho da fonte para uma leitura confortável */
+        color: #ffcc00; /* Cor amarela para destaque */
+        background-color: rgba(0, 0, 0, 0.5); /* Fundo escuro com leve transparência */
+        padding: 5px; /* Espaçamento interno para as observações */
+        border-radius: 5px; /* Bordas arredondadas */
+    }
+
+
+    .obs {
+        margin-top: 5px; /* Adiciona um espaçamento acima das observações */
+        font-size: 1em; /* Ajusta o tamanho da fonte para uma leitura confortável */
+        color: #ffffff; /* Cor amarela para destaque */
+        background-color: rgba(0, 0, 0, 0.5); 
+        padding: 5px; /* Espaçamento interno para as observações */
+        border-radius: 5px; /* Bordas arredondadas */
+    }
+
+    .product-items-list h3 {
+        margin-top: 5px; /* Adiciona um espaçamento acima das observações */
+        font-size: 1.5em; /* Ajusta o tamanho da fonte para uma leitura confortável */
+        color: #ffffff; /* Cor amarela para destaque */
+    }
+    
+
+    .category-item-rel {
+        display: flex;
+        flex-direction: column; /* Torna os itens empilhados verticalmente */
+        justify-content: flex-start;
+        background-color: rgba(44, 47, 47, 0.7);
+        padding: 8px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+    }
+    
+    .category-item-rel span {
+        font-size: 1em;
+        color: white;
+        margin-bottom: 5px; /* Adiciona um pequeno espaçamento entre os elementos */
+    }
+
+
+    
+
+
+    
+    
+    .total-label-container {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        z-index: 5;
+    }
+    
+    .total-label-rel {
+        background-color: #00df13;
+        color: white;
+        padding: 2px 10px;
+        border-radius: 5px;
+        font-size: 1.6em;
+        font-weight: bold;
+    }
+    

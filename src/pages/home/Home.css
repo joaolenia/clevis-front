@@ -1,0 +1,157 @@
+.home-container {
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  padding: 0 5%;
+}
+
+.overlay {
+  margin-top: 15%;
+  text-align: center;
+  width: 100%;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 8vw; /* espaçamento relativo à largura da tela */
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 2.5vh 5vw; /* responsivo em altura e largura */
+  font-size: 1.8vw; /* fonte responsiva */
+  background-color: #694116;
+  border: none;
+  border-radius: 35px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  min-width: 150px;
+  max-width: 280px;
+}
+.password-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Fundo escuro com blur para focar */
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.password-popup {
+  background-color: #2c3e50;
+  /* Cinza/Azul escuro moderno */
+  padding: 40px 50px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  border: 1px solid #3498db;
+}
+
+.password-popup h2 {
+  color: #f39c12;
+  /* Laranja de destaque */
+  margin-bottom: 10px;
+  font-size: 1.8em;
+}
+
+.password-popup p {
+  color: #ecf0f1;
+  margin-bottom: 25px;
+  font-size: 1em;
+}
+
+.password-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  font-size: 1.2em;
+  text-align: center;
+  background-color: #34495e;
+  color: white;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.password-input:focus {
+  outline: none;
+  border-color: #0a9416;
+  /* Verde no foco */
+}
+
+.submit-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #0a9416;
+  /* Verde para ação principal */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.submit-button:hover {
+  background-color: #0c8014;
+  transform: translateY(-1px);
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #f44336;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.close-button:hover {
+  transform: scale(1.1);
+}
+
+.error-message {
+  color: #e74c3c;
+  /* Vermelho para erro */
+  margin-top: -10px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.button:hover {
+  background-color: #0a9416;
+}
+
+@media (max-width: 768px) {
+  .store-name {
+    font-size: 2.5rem;
+  }
+
+  .button {
+    font-size: 1rem;
+    padding: 16px 32px;
+  }
+}

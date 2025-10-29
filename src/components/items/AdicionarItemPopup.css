@@ -1,0 +1,222 @@
+.adicionar-item-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.adicionar-item-popup {
+  background-color: #1c1c1c;
+  width: 80%; 
+  height: 80%;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.product-card.selected {
+  background-color: rgba(0, 182, 6, 0.4); 
+}
+
+.popup-close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5em;
+  cursor: pointer;
+  z-index: 99; 
+}
+
+.popup-content-select {
+  display: flex;
+  height: 100%;
+  z-index: 1;
+}
+
+.popup-categories {
+  width: 20%; 
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-right: 20px;
+  overflow-y: auto;
+}
+
+.categories-title {
+  color: #f39c12;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.categories-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-item {
+  color: white;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  background-color: rgba(243, 156, 18, 0.2);
+  text-align: center;
+  cursor: pointer; /* Adicionando cursor pointer para interatividade */
+}
+
+.popup-products {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.products-header {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.search-input {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  font-size: 1em;
+  width: 250px;
+}
+
+.products-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.product-card {
+  position: relative;
+  width: 150px; /* Largura fixa */
+  height: 250px; /* Altura fixa */
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  text-align: center;
+  padding: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.product-quantity-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  font-size: 1.2em;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.product-quantity-overlay.increment {
+  top: 10px; 
+}
+
+.product-quantity-overlay.decrement {
+  top: 50px;  
+}
+
+
+.product-quantity-counter {
+  position: absolute;
+  top: 10px; 
+  left: 10px; 
+  background-color: #f39c12;
+  color: white;
+  font-size: 1em;
+  border-radius: 10px;
+  padding: 5px 10px;
+}
+
+.ok-button {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: background-color 0.3s, transform 0.3s ease; 
+}
+
+.ok-button:hover {
+  background-color: #e67e22;
+  transform: scale(1.05);
+}
+
+.print-button {
+  position: absolute;
+  bottom: 20px;
+  right: 150px;
+  background-color: #0846e2;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: background-color 0.3s ease;
+}
+
+.print-button:hover {
+  background-color: #2253e6;
+}
+
+.product-image {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-info {
+  color: white;
+}
+
+.product-name {
+  padding: 10px;
+  margin-top: 1px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: white;
+  white-space: normal;  
+  overflow-wrap: break-word; 
+  word-wrap: break-word; 
+  max-width: 100%; 
+}
+
+.product-price {
+  color: #00df13;
+}
+
+.popup-close-button:hover {
+  color: #f39c12;
+  transform: scale(1.1);
+}
+
