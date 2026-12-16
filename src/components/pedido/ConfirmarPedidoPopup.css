@@ -1,250 +1,417 @@
 .revisa-confirmar-pedido-popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.7);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-  }
-  
-  .revisa-confirmar-pedido-popup {
-    background-color: #1c1c1c;
-    width: 90%;
-    max-width: 1000px;
-    height: 85%;
-    max-height: 700px;
-    padding: 40px;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    font-size: 1.2em;
-    overflow: hidden;
-  }
-  
-  .revisa-popup-close-button {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2em;
-    cursor: pointer;
-  }
-  
-  .revisa-popup-content {
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    gap: 25px;
-    max-height: calc(100% - 130px);
-  }
-  
-  .revisa-produto-info {
-    display: flex;
-    justify-content: space-between;
-    width: 45%;
-    align-items: center;
-  }
-    .revisa-produto-info button {
-    background-color: transparent;
-    font-size: 1.1em;
-  }
-  
-  h2 {
-    color: #f39c12;
-    text-align: center;
-    font-size: 2em;
-    margin-bottom: 20px;
-  }
-  
-  .revisa-pedido-info {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    overflow-y: auto;
-    max-height: 400px;
-  }
-  
-  .revisa-pedido-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 20px;
-    border-radius: 15px;
-    align-items: center;
-  }
-  
-  .revisa-pedido-item span {
-    color: white;
-    font-size: 1.1em;
-  }
-  
-  .revisa-pedido-item input {
-    background-color: transparent;
-    border: 1px solid #f39c12;
-    color: white;
-    padding: 8px;
-    border-radius: 5px;
-    font-size: 1em;
-    text-align: center;
-    transition: border-color 0.3s ease;
-  }
-  
-  .revisa-editable-price {
-    border: none;
-    background: none;
-    color: white;
-    font-size: 1.1em;
-    font-weight: bold;
-    outline: none;
-    cursor: text;
-  }
-  
-  .revisa-editable-price:hover {
-    text-decoration: underline;
-  }
-  
-  .revisa-editable-price:focus {
-    border-bottom: 1px solid #f39c12;
-  }
-  
-  .revisa-pedido-item input:focus {
-    outline: none;
-    border-color: #e67e22;
-  }
-  
-  .revisa-observation-input {
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #e67e22;
-    background-color: transparent;
-    color: white;
-    font-size: 1em;
-    width: 40%;
-    margin-top: 10px;
-    transition: border-color 0.3s ease;
-  }
-  
-  .revisa-observation-input:focus {
-    outline: none;
-    border-color: #f39c12;
-  }
-  
-  .revisa-popup-buttons-confirm {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .revisa-print-button {
-    position: absolute;
-    bottom: 20px;
-    left: 20px; 
-    background-color: #0846e2;
-    color: white;
-    border: none;
-    padding: 18px 35px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 1.3em;
-    transition: background-color 0.3s;
-    width: 180px;
-  }
-  
-  .revisa-print-button:hover {
-    background-color: #2253e6;
-  }
-  
-  .revisa-confirm-button {
-    position: absolute;
-    bottom: 20px;
-    right: 20px; 
-    background-color: #f39c12;
-    color: white;
-    border: none;
-    padding: 18px 35px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 1.3em;
-    transition: background-color 0.3s;
-    width: 180px;
-  }
-  
-  .revisa-confirm-button:hover {
-    background-color: #e67e22;
-  }
-  
-  .revisa-client-name-input {
-    background-color: transparent;
-    border: 1px solid #f39c12;
-    color: white;
-    padding: 10px;
-    border-radius: 5px;
-    font-size: 1em;
-    transition: border-color 0.3s ease;
-    text-align: center;
-  }
-  
-  .revisa-client-name-input:focus {
-    outline: none;
-    border-color: #e67e22;
-  }
-  
-  .revisa-arrow-button {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 1.2em;
-    cursor: pointer;
-    margin-left: 10px;
-  }
-  
-  .revisa-sabores-dropdown, .revisa-adicionais-dropdown {
-    position: absolute;
-    background-color: rgba(28, 28, 28, 0.9);
-    border: 1px solid #f39c12;
-    border-radius: 10px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    top: 35px;
-    left: 0;
-    width: 250px;
-    z-index: 10;
-    max-height: 400px; 
-    overflow-y: auto;
-  }
-  
-  .revisa-sabor-opcao, .revisa-adicional-opcao {
-    color: white;
-    padding: 5px;
-    font-size: 1.2em;
-    cursor: pointer;
-    transition: background 0.3s;
-  }
-  
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 20px;
+}
 
-  .revisa-sabor-opcao:hover, .revisa-adicional-opcao:hover {
-    background-color: #636363;
-  }
-  
-  .revisa-sabor-opcao.revisa-selecionado {
-    background-color: #e67e22;
-  }
-  
-  .revisa-adicional-opcao.revisa-selecionado {
-    background-color: #f39c12;
-    color: #fff;
-  }
-  
+.revisa-confirmar-pedido-popup {
+  background-color: #16161a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  width: 92%;
+  max-width: 960px;
+  height: 86vh;
+  max-height: 760px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  color: #f4f4f5;
+  overflow: hidden;
+}
+
+/* Barra superior */
+.revisa-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.revisa-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.revisa-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.revisa-comanda-badge {
+  background-color: rgba(243, 156, 18, 0.16);
+  color: #f5b041;
+  border: 1px solid rgba(243, 156, 18, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.revisa-shortcuts-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #a1a1aa;
+}
+
+.revisa-shortcuts-hint kbd {
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-family: inherit;
+  color: #e4e4e7;
+}
+
+.revisa-popup-close-button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e4e4e7;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.revisa-popup-close-button:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  transform: scale(1.05);
+}
+
+/* Conteúdo */
+.revisa-popup-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+}
+
+.revisa-client-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.revisa-label {
+  font-size: 0.82rem;
+  color: #a1a1aa;
+  font-weight: 500;
+}
+
+.revisa-client-name-input {
+  background-color: #1e1e24;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.revisa-client-name-input:focus {
+  border-color: #f39c12;
+  box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+}
+
+/* Lista de itens */
+.revisa-pedido-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+.revisa-pedido-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #1e1e24;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.revisa-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.revisa-produto-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.revisa-produto-nome {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.revisa-produto-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.revisa-chip-button {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.revisa-chip-button:hover,
+.revisa-chip-button.active {
+  background-color: rgba(243, 156, 18, 0.2);
+  border-color: #f39c12;
+  color: #ffffff;
+}
+
+.revisa-price-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.revisa-qty-badge {
+  background-color: rgba(243, 156, 18, 0.18);
+  color: #f5b041;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.revisa-currency {
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.revisa-editable-price {
+  color: #4ade80;
+  font-size: 1.08rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  outline: none;
+  border: 1px solid transparent;
+}
+
+.revisa-editable-price.editable {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  cursor: text;
+}
+
+.revisa-editable-price.editable:focus {
+  border-color: #f39c12;
+  background-color: #16161a;
+}
+
+/* Inputs do item */
+.revisa-item-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.revisa-gramas-input,
+.revisa-observation-input {
+  background-color: #16161a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.revisa-gramas-input {
+  width: 220px;
+  border-color: rgba(243, 156, 18, 0.5);
+}
+
+.revisa-observation-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.revisa-gramas-input:focus,
+.revisa-observation-input:focus {
+  border-color: #f39c12;
+}
+
+/* Painéis de sabores e adicionais */
+.revisa-dropdown-panel {
+  background-color: #16161a;
+  border: 1px solid rgba(243, 156, 18, 0.35);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.revisa-dropdown-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f5b041;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.revisa-options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.revisa-option-pill {
+  background-color: #27272a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e4e4e7;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.revisa-option-pill:hover {
+  background-color: #3f3f46;
+}
+
+.revisa-option-pill.revisa-selecionado {
+  background-color: #f39c12;
+  border-color: #f39c12;
+  color: #111114;
+  font-weight: 700;
+}
+
+.revisa-empty-option {
+  font-size: 0.85rem;
+  color: #71717a;
+}
+
+/* Rodapé */
+.revisa-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.revisa-total-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.revisa-total-label {
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.revisa-total-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #4ade80;
+}
+
+.revisa-popup-buttons-confirm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.revisa-print-button {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.revisa-print-button:hover {
+  background-color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+.revisa-confirm-button {
+  background-color: #f39c12;
+  color: #111114;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.revisa-confirm-button:hover:not(:disabled) {
+  background-color: #f5b041;
+  transform: translateY(-1px);
+}
+
+.revisa-confirm-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Scrollbar discreta */
+.revisa-pedido-info::-webkit-scrollbar {
+  width: 6px;
+}
+
+.revisa-pedido-info::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
