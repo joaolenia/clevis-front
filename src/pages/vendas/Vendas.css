@@ -1,520 +1,709 @@
-/* Vendas.css - Estilo Moderno e Otimizado */
-
-/*
-====================================
- CONTAINER PRINCIPAL E LAYOUT
-====================================
-*/
 .vendas-container {
-    /* Define o layout principal usando Flexbox */
     display: flex;
-    justify-content: space-between;
-    /* Alinha ao topo, pois os containers têm altura definida */
-    align-items: flex-start; 
     height: 100vh;
-    /* Fundo escuro sutil */
-    background-color: #121212; 
-    font-family: 'Roboto', sans-serif; /* Fonte moderna */
-    padding: 20px;
-    gap: 20px; /* Espaço entre as colunas */
-    box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total */
+    background-color: #0e0e11;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 16px;
+    gap: 16px;
+    box-sizing: border-box;
+    color: #f4f4f5;
+    overflow: hidden;
 }
 
-/*
-====================================
- BOTÃO VOLTAR
-====================================
-*/
-.back-button {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    padding: 8px 15px;
-    background-color: #3498db; /* Azul vibrante */
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 1.1em;
-    font-weight: 500;
-    transition: background-color 0.2s, transform 0.2s;
-    z-index: 100; /* Garante que fique acima de outros elementos */
-}
-
-.back-button:hover {
-    background-color: #2980b9;
-    transform: translateY(-2px);
-}
-
-/*
-====================================
- CONTÊINER DE COMANDAS (ESQUERDA)
-====================================
-*/
+/* ====================================
+   COLUNA ESQUERDA: COMANDAS
+   ==================================== */
 .comandas-container {
-    width: 25%; /* Pouco mais largo para melhor aproveitamento */
+    width: 26%;
+    min-width: 260px;
+    max-width: 340px;
     display: flex;
     flex-direction: column;
-    /* Fundo com transparência sutil e efeito 'vidro' (blur) */
-    background-color: rgba(255, 255, 255, 0.05); 
-    backdrop-filter: blur(5px);
-    border-radius: 15px;
-    padding: 15px;
-    height: calc(100vh - 40px); /* Altura total da tela menos o padding */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra elegante */
+    background-color: #16161a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px;
+    height: 100%;
     box-sizing: border-box;
+    gap: 12px;
+}
+
+.comandas-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.vendas-back-button {
+    padding: 7px 14px;
+    background-color: #222229;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e4e4e7;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.vendas-back-button:hover {
+    background-color: #2d2d36;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.comandas-count-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f5b041;
+    background-color: rgba(243, 156, 18, 0.14);
+    border: 1px solid rgba(243, 156, 18, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
 }
 
 .comandas-title {
-    font-size: 1.8em;
-    color: #f39c12; /* Laranja de destaque */
-    margin-bottom: 15px;
+    margin: 0;
+    font-size: 1.35rem;
+    color: #ffffff;
+    font-weight: 800;
     padding-bottom: 10px;
-    /* Linha sutil para separar o título */
-    border-bottom: 2px solid rgba(243, 156, 18, 0.3); 
-    text-align: center;
-    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.comandas-search-wrapper {
+    position: relative;
+}
+
+.comandas-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    padding: 9px 32px 9px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.comandas-search-input:focus {
+    border-color: #f39c12;
+}
+
+.comandas-clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    cursor: pointer;
+    font-size: 0.85rem;
 }
 
 .comandas-list {
     list-style: none;
-    padding: 0;
+    padding: 0 4px 0 0;
     margin: 0;
-    flex-grow: 1; /* Permite que a lista use o espaço restante */
+    flex: 1;
     overflow-y: auto;
-    /* Estilo da barra de rolagem (WebKit) */
-    scrollbar-width: thin;
-    scrollbar-color: #f39c12 #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.comandas-list::-webkit-scrollbar {
-    width: 8px;
-}
-
-.comandas-list::-webkit-scrollbar-thumb {
-    background-color: #f39c12;
-    border-radius: 4px;
-}
-
-.comandas-list::-webkit-scrollbar-track {
-    background: #1e1e1e;
+.comandas-empty {
+    text-align: center;
+    padding: 24px 10px;
+    color: #71717a;
+    font-size: 0.9rem;
 }
 
 .comanda-item {
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 1.1em;
-    font-weight: 500;
-    color: #ffffff;
-    padding: 12px 15px;
-    margin-bottom: 8px;
+    justify-content: center;
+    padding: 12px 14px;
     border-radius: 10px;
     cursor: pointer;
-    /* Gradiente suave */
-    background: linear-gradient(145deg, #1e1e1e, #2c3e50); 
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e4e4e7;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .comanda-item:hover {
-    background: linear-gradient(145deg, #2c3e50, #1e1e1e);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    background-color: #272730;
+    border-color: rgba(255, 255, 255, 0.18);
 }
 
 .comanda-item.selected {
-    /* Gradiente de destaque para a comanda selecionada */
-    background: linear-gradient(45deg, #2ecc71, #27ae60); 
-    color: #121212;
-    font-weight: 700;
-    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.6);
+    background-color: rgba(34, 197, 94, 0.2);
+    border-color: #22c55e;
+    color: #4ade80;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+.comanda-item-name {
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .comanda-item input[type="text"] {
-    width: 90%;
-    padding: 5px;
-    border: 1px solid #2ecc71;
-    border-radius: 5px;
-    font-size: 1em;
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #f39c12;
+    border-radius: 6px;
+    font-size: 0.95rem;
     text-align: center;
-    background-color: #ffffff;
-    color: #121212;
+    background-color: #121216;
+    color: #ffffff;
+    outline: none;
 }
 
 .adicionar-comanda-button {
-    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
     font-weight: 700;
-    padding: 12px 10px;
-    background-color: #f39c12; /* Laranja de destaque */
+    padding: 13px 14px;
+    background-color: #f39c12;
     border: none;
     border-radius: 10px;
-    color: white;
+    color: #111114;
     cursor: pointer;
-    margin-top: 15px;
-    transition: background-color 0.2s, transform 0.2s;
-    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .adicionar-comanda-button:hover {
-    background-color: #e67e22;
-    transform: scale(1.02);
+    background-color: #f5b041;
+    transform: translateY(-1px);
 }
 
-/*
-====================================
- CONTÊINER DE ITENS (DIREITA)
-====================================
-*/
+.adicionar-comanda-button kbd {
+    background-color: rgba(0, 0, 0, 0.18);
+    color: #111114;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-family: inherit;
+}
+
+/* ====================================
+   COLUNA DIREITA: ITENS E FECHAMENTO
+   ==================================== */
 .itens-comanda-container {
-    width: 75%; /* Mais espaço para os itens */
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    /* Fundo com transparência sutil e efeito 'vidro' (blur) */
-    background-color: rgba(255, 255, 255, 0.05); 
-    backdrop-filter: blur(5px);
-    border-radius: 15px;
-    padding: 20px;
-    height: calc(100vh - 40px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background-color: #16161a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 20px;
+    height: 100%;
     box-sizing: border-box;
+    gap: 14px;
+}
+
+.vendas-shortcuts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.76rem;
+    color: #a1a1aa;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vendas-shortcuts-bar kbd {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: #e4e4e7;
+    font-family: inherit;
+    font-size: 0.72rem;
 }
 
 .itens-comanda-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start; /* Alinhamento ao topo para melhor disposição */
-    width: 100%;
-    margin-bottom: 20px;
-    /* Cria 3 colunas para Observação, Título e Botão Adicionar */
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr; 
-    gap: 15px;
+    grid-template-columns: 1.5fr 1fr auto;
+    align-items: center;
+    gap: 16px;
 }
 
-.itens-comanda-header > div {
-    /* Estilo para a área de Observação */
-    grid-column: 1 / 2;
+.obs-wrapper {
     display: flex;
     flex-direction: column;
+    gap: 6px;
+}
+
+.obs-wrapper label {
+    font-size: 0.8rem;
+    color: #f5b041;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.obs-wrapper textarea {
+    font-size: 0.88rem;
+    color: #f4f4f5;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 8px 12px;
+    width: 100%;
+    height: 58px;
+    resize: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.obs-wrapper textarea:focus {
+    border-color: #f39c12;
+}
+
+.obs-placeholder {
+    font-size: 0.88rem;
+    color: #71717a;
+}
+
+.itens-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
 }
 
 .itens-comanda-title {
-    grid-column: 2 / 3;
-    font-size: 2.1em;
+    margin: 0;
+    font-size: 1.35rem;
     color: #ffffff;
-    font-weight: bold;
+    font-weight: 800;
     text-align: center;
-    align-self: center; /* Centraliza verticalmente no grid */
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.active-comanda-pill {
+    background-color: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
 }
 
 .adicionar-item-button {
-    grid-column: 3 / 4;
-    padding: 10px 20px;
-    background-color: #2ecc71; /* Verde de Adicionar */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background-color: #22c55e;
     border: none;
-    align-self: center; /* Centraliza verticalmente no grid */
-    justify-self: end; /* Alinha à direita no grid */
-    width: 170px;
-    height: 60px;
-    border-radius: 10px;
-    color: white;
-    font-size: 1.1em;
-    font-weight: 700;
+    border-radius: 12px;
+    color: #0b140d;
+    font-size: 0.98rem;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
 
-.adicionar-item-button:disabled {
-    background-color: #3f5f4a;
-    cursor: not-allowed;
-    box-shadow: none;
+.adicionar-item-button kbd {
+    background-color: rgba(0, 0, 0, 0.18);
+    color: #0b140d;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.74rem;
+    font-family: inherit;
 }
 
 .adicionar-item-button:hover:not(:disabled) {
-    background-color: #27ae60;
-    transform: scale(1.05);
+    background-color: #4ade80;
+    transform: translateY(-1px);
 }
 
-/* Campos de Observação */
-.itens-comanda-container label {
-    font-size: 1.1em;
-    color: #f39c12;
-    font-weight: 700;
-    margin-bottom: 5px;
+.adicionar-item-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
-.itens-comanda-container textarea {
-    font-size: 0.9em;
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0.3);
-    border: 1px solid #f39c12;
-    border-radius: 8px;
-    padding: 8px;
-    width: 100%;
-    height: 70px;
-    resize: none; /* Desabilita o resize para manter o layout */
-    box-sizing: border-box;
-    font-family: 'Roboto', sans-serif;
-    transition: border-color 0.2s;
-}
-
-.itens-comanda-container textarea:focus {
-    border-color: #2ecc71;
-    outline: none;
-    box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
-}
-
-
-/*
-====================================
- LISTA DE ITENS
-====================================
-*/
+/* ====================================
+   LISTA DE ITENS
+   ==================================== */
 .itens-comanda-list {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 10px;
-    margin-bottom: 20px;
+    padding-right: 4px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    /* Estilo da barra de rolagem (WebKit) */
-    scrollbar-width: thin;
-    scrollbar-color: #3498db #1e1e1e;
 }
 
-.itens-comanda-list::-webkit-scrollbar {
-    width: 8px;
+.itens-empty-state {
+    margin: auto;
+    text-align: center;
+    color: #71717a;
+    font-size: 0.96rem;
+    padding: 32px;
 }
 
-.itens-comanda-list::-webkit-scrollbar-thumb {
-    background-color: #3498db;
+.itens-empty-state kbd {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
     border-radius: 4px;
-}
-
-.itens-comanda-list::-webkit-scrollbar-track {
-    background: #1e1e1e;
+    padding: 2px 6px;
+    color: #e4e4e7;
+    font-family: inherit;
 }
 
 .item-comanda {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 15px;
-    font-size: 1.1em;
-    color: #ecf0f1; /* Texto claro */
-    /* Fundo escuro para contraste */
-    background-color: #2c3e50; 
-    border-radius: 8px;
+    gap: 16px;
+    padding: 12px 16px;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
     cursor: pointer;
-    transition: background-color 0.2s, box-shadow 0.2s;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: relative;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .item-comanda:hover {
-    background-color: #34495e;
+    background-color: #24242c;
+    border-color: rgba(255, 255, 255, 0.16);
 }
 
 .item-comanda.selected {
-    /* Destaque para o item selecionado */
-    background: linear-gradient(90deg, #f39c12, #e67e22); 
-    color: #121212;
-    font-weight: 700;
-    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.6);
+    background-color: rgba(243, 156, 18, 0.16);
+    border-color: #f39c12;
+    box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.2);
 }
 
-.item-comanda span {
-    flex-grow: 1;
-    font-weight: 500;
+.item-comanda-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
-.item-comanda p {
-    font-size: 0.8em;
-    color: #bdc3c7;
-    margin: 5px 0 0 0;
-    padding-left: 10px;
+.item-comanda-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-qty-pill {
+    background-color: rgba(243, 156, 18, 0.18);
+    color: #f5b041;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.item-name-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.item-obs-text {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #f5b041;
     font-style: italic;
 }
 
-.item-comanda.selected p {
-    color: #444; /* Cor mais escura para observação em item selecionado */
-}
-
-.item-comanda > div {
+.item-comanda-right {
     display: flex;
-    gap: 8px;
     align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
 }
 
-.item-comanda button {
-    padding: 0;
-    width: 35px;
-    height: 35px;
-    line-height: 35px; /* Centraliza o texto */
-    color: white;
-    background-color: #2ecc71;
-    border: none;
-    border-radius: 50%; /* Botões circulares */
-    text-align: center;
-    font-size: 1.3em;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.item-comanda button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-}
-
-.menos button {
-    background-color: #e74c3c; /* Vermelho para decremento */
-}
-
-.menos button:hover {
-    background-color: #c0392b;
-}
-
-/*
-====================================
- CONTAINER DE TOTALS E AÇÕES
-====================================
-*/
-.total-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separador sutil */
-    gap: 15px;
-}
-
-.total-container > div {
-    flex: 1;
+.item-prices {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    font-size: 1.2em;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.item-unit-price {
+    font-size: 0.78rem;
+    color: #a1a1aa;
+}
+
+.item-subtotal-price {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+.item-qty-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background-color 0.18s ease;
+}
+
+.qty-btn.plus {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.qty-btn.plus:hover {
+    background-color: #22c55e;
+    color: #0b140d;
+    transform: scale(1.06);
+}
+
+.qty-btn.minus {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.qty-btn.minus:hover {
+    background-color: #ef4444;
     color: #ffffff;
-    font-weight: 500;
+    transform: scale(1.06);
 }
 
-.total-container > div label {
-    font-size: 1em;
-    color: #bdc3c7; /* Cinza claro para labels */
-    font-weight: 400;
-    margin-bottom: 5px;
+/* ====================================
+   RODAPÉ: TOTAIS E AÇÕES
+   ==================================== */
+.total-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.total-container span {
-    font-size: 1.5em; /* Valor em destaque */
+.total-values-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.total-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.total-field label {
+    font-size: 0.78rem;
+    color: #a1a1aa;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.total-field .label-total {
+    color: #4ade80;
+}
+
+.value-total {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #4ade80;
+    white-space: nowrap;
+    line-height: 1.1;
+}
+
+.value-troco {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #f5b041;
+    white-space: nowrap;
+    line-height: 1.25;
+}
+
+.pago-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.exato-btn {
+    background-color: rgba(243, 156, 18, 0.16);
+    border: 1px solid rgba(243, 156, 18, 0.4);
+    color: #f5b041;
+    font-size: 0.7rem;
     font-weight: 700;
-    color: #2ecc71; /* Verde para Total e Troco */
-}
-
-/* Cor diferente para o label de Total para destaque */
-.total-container > div:first-child label { 
-    color: #2ecc71;
-}
-
-.total-container input {
-    width: 80%;
-    padding: 5px 10px;
-    font-size: 1em;
-    color: #121212;
-    border: 1px solid #3498db;
+    padding: 2px 7px;
     border-radius: 5px;
-    background-color: #ffffff;
-    box-sizing: border-box;
+    cursor: pointer;
 }
 
-/* Botões de Ação Final */
-.imprimir-comanda-button,
-.fechar-comanda-button,
-.total-container .adicionar-item-button { /* Reutilizando o estilo do botão Adicionar Item para o Dividir Comanda */
-    width: 150px;
-    height: 50px;
-    padding: 10px;
-    border-radius: 10px;
-    font-size: 1em;
+.exato-btn:hover:not(:disabled) {
+    background-color: #f39c12;
+    color: #111114;
+}
+
+.exato-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.total-field input {
+    width: 120px;
+    padding: 9px 12px;
+    font-size: 0.98rem;
     font-weight: 700;
-    transition: all 0.2s;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.total-field input:focus {
+    border-color: #f39c12;
+}
+
+.total-field input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.total-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 46px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, filter 0.18s ease, opacity 0.2s ease;
+}
+
+.action-btn kbd {
+    background-color: rgba(0, 0, 0, 0.22);
+    color: inherit;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: inherit;
+}
+
+.action-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.action-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .imprimir-comanda-button {
-    background-color: #3498db; /* Azul para Imprimir */
+    background-color: #2563eb;
 }
 
-.imprimir-comanda-button:hover {
-    background-color: #2980b9;
-    transform: scale(1.05);
+.dividir-comanda-button {
+    background-color: #7c3aed;
 }
 
 .fechar-comanda-button {
-    background-color: #e74c3c; /* Vermelho para Fechar */
+    background-color: #dc2626;
 }
 
-.fechar-comanda-button:hover {
-    background-color: #c0392b;
-    transform: scale(1.05);
-}
-
-/* Ajuste para o botão Dividir Comanda no total-container */
-.total-container .adicionar-item-button {
-    background-color: #9b59b6; /* Roxo para Dividir */
-    box-shadow: 0 4px 10px rgba(155, 89, 182, 0.4);
-    width: 150px;
-}
-
-.total-container .adicionar-item-button:hover:not(:disabled) {
-    background-color: #8e44ad;
-    transform: scale(1.05);
-}
-
-/*
-====================================
- MENSAGEM DE ERRO
-====================================
-*/
+/* ====================================
+   MENSAGEM DE ERRO (TOAST)
+   ==================================== */
 .mensagem-erro {
     position: fixed;
-    top: 50%;
+    bottom: 24px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #f44336;
-    color: white;
-    padding: 20px 30px;
-    border-radius: 8px;
+    transform: translateX(-50%);
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
     z-index: 9999;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 14px;
     font-weight: 600;
-    font-size: 1.1em;
-    box-shadow: 0 0 20px rgba(244, 67, 54, 0.8);
-    border: 2px solid white;
+    font-size: 0.92rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
 .mensagem-erro button {
-    position: static; /* Remove o posicionamento absoluto */
-    margin-left: 15px;
-    background: none;
-    border: 1px solid white;
-    border-radius: 5px;
-    color: white;
-    padding: 5px 10px;
-    font-size: 1em;
-    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    width: 24px;
+    height: 24px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    font-weight: 700;
 }
 
-.mensagem-erro button:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+/* Scrollbar discreta */
+.comandas-list::-webkit-scrollbar,
+.itens-comanda-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.comandas-list::-webkit-scrollbar-thumb,
+.itens-comanda-list::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
 }

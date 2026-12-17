@@ -1,99 +1,150 @@
 .popup-overlay-extra {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 99;
-
-
+    z-index: 1200;
+    padding: 20px;
 }
 
 .popup-content-extra {
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    width: 400px;
-    position: relative;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    z-index: 99;
-
-
-}
-
-h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.8rem;
-    font-weight: 600;
-}
-
-.input-group-extra {
-    margin-bottom: 15px;
-}
-
-label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-    color: #333;
-}
-
-input, select {
+    background-color: #16161a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    padding: 24px 26px;
+    border-radius: 18px;
     width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #f4f4f5;
     box-sizing: border-box;
 }
 
-input:focus, select:focus {
-    border-color: #4CAF50;
-    outline: none;
+.cad-extra-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-button {
-    padding: 12px 20px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: background-color 0.3s ease;
-}
-
-.save-button-extra {
-    background-color: #4CAF50;
-    color: white;
-    width: 100%;
-}
-
-.save-button-extra:hover {
-    background-color: #45a049;
+.cad-extra-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
 }
 
 .close-button-extra {
-    background-color: #f44336;
-    color: white;
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    border: none;
-    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e4e4e7;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1rem;
     cursor: pointer;
 }
 
-.error-message {
-    color: red;
-    font-size: 14px;
-    margin-bottom: 10px;
+.close-button-extra:hover:not(:disabled) {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.cad-extra-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.input-group-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group-extra label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f5b041;
+}
+
+.input-group-extra input,
+.input-group-extra select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #1e1e24;
+    color: #ffffff;
+    font-size: 0.94rem;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.input-group-extra input:focus,
+.input-group-extra select:focus {
+    border-color: #f39c12;
+}
+
+.cad-extra-error {
+    margin: 0;
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.cad-extra-success {
+    margin: 0;
+    background-color: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
 }
 
 .popup-buttons-extra {
-    text-align: center;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cancel-button-extra,
+.save-button-extra {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-button-extra {
+    background-color: #27272a;
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.save-button-extra {
+    background-color: #22c55e;
+    color: #0b140d;
+}
+
+.save-button-extra:hover:not(:disabled) {
+    background-color: #4ade80;
 }

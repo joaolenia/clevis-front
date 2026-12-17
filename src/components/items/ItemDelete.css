@@ -1,101 +1,171 @@
 .exc-popup-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
+    padding: 20px;
 }
 
 .exc-popup-container {
-    background-color: #f8f0f0;
-    padding: 20px;
-    border-radius: 8px;
-    width: 40%;
-    min-width: 350px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #16161a;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    padding: 24px 26px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    max-height: 300px;
+    gap: 16px;
+    color: #f4f4f5;
+    box-sizing: border-box;
 }
 
 .exc-popup-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exc-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.exc-warning-icon {
+    font-size: 1.35rem;
 }
 
 .exc-popup-header h3 {
     margin: 0;
-    font-size: 1.9rem;
-    font-weight: 600;
-    color: #e10017;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #f87171;
 }
 
 .exc-close-button {
-    background: none;
-    border: none;
-    font-size: 1.7rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e4e4e7;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1rem;
     cursor: pointer;
-    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.exc-close-button:hover:not(:disabled) {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
 }
 
 .exc-popup-body {
-    font-size: 1.2rem;
-    color: #333;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.exc-popup-body p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: #d4d4d8;
+    line-height: 1.45;
 }
 
 .exc-password-input {
     width: 100%;
-    padding: 10px;
-    font-size: 1.2rem;
-    margin-top: 10px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #1e1e24;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exc-password-input:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.exc-password-input.has-error {
+    border-color: #ef4444;
 }
 
 .exc-error-message {
-    color: red;
-    font-size: 1.1rem;
-    margin-top: 5px;
+    color: #f87171 !important;
+    font-size: 0.86rem !important;
+    font-weight: 600;
+    text-align: center;
 }
 
 .exc-popup-footer {
     display: flex;
-    justify-content: space-evenly;
-    gap: 15px;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
 }
 
 .exc-confirm-button,
 .exc-cancel-button {
-    padding: 10px 20px;
-    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
     border: none;
     cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
 
 .exc-confirm-button {
-    background-color: #ee0018;
-    color: white;
+    background-color: #dc2626;
+    color: #ffffff;
 }
 
-.exc-confirm-button:hover {
-    background-color: #c82333;
+.exc-confirm-button:hover:not(:disabled) {
+    background-color: #ef4444;
+    transform: translateY(-1px);
 }
 
 .exc-cancel-button {
-    background-color: #3fca20;
-    color: white;
+    background-color: #27272a;
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.exc-cancel-button:hover {
-    background-color: #5a6268;
+.exc-cancel-button:hover:not(:disabled) {
+    background-color: #3f3f46;
+}
+
+.exc-confirm-button kbd,
+.exc-cancel-button kbd {
+    background-color: rgba(0, 0, 0, 0.22);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: inherit;
+}
+
+.exc-confirm-button:disabled,
+.exc-cancel-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

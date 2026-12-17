@@ -1,105 +1,165 @@
 .popup-overlay-cad-com {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); 
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 9999; 
+    z-index: 9999;
+    padding: 20px;
 }
 
 .popup-container-cad-com {
-    background-color: #fcfcfc;
-    padding: 20px;
-    border-radius: 8px;
-    width: 30%;
-    min-width: 320px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #16161a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    padding: 24px 26px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    max-height: 300px;
-    overflow-y: auto;
+    gap: 18px;
+    color: #f4f4f5;
+    box-sizing: border-box;
 }
 
 .popup-header-cad-com {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .popup-header-cad-com h3 {
     margin: 0;
-    font-size: 1.7rem;
-    font-weight: 600;
-    color: #333;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.cad-com-subtitle {
+    font-size: 0.82rem;
+    color: #a1a1aa;
 }
 
 .close-button-cad-com {
-    background: none;
-    border: none;
-    font-size: 1.7rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e4e4e7;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1rem;
     cursor: pointer;
-    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.close-button-cad-com:hover {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.cad-com-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .input-container-cad-com {
     display: flex;
     flex-direction: column;
+    gap: 6px;
 }
 
 .input-container-cad-com label {
-    font-size: 1rem;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #333;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f5b041;
 }
 
 .input-container-cad-com input {
-    padding: 8px;
+    padding: 12px 14px;
     font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    color: #ffffff;
     outline: none;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-container-cad-com input:focus {
-    border-color: #007bff;
+    border-color: #f39c12;
+    box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+}
+
+.cad-com-error {
+    margin: -4px 0 0;
+    color: #f87171;
+    font-size: 0.86rem;
+    font-weight: 600;
 }
 
 .button-container-cad-com {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
+    margin-top: 4px;
 }
 
-.save-button-cad-com, .cancel-button-cad-com {
-    padding: 10px 15px;
-    font-size: 1rem;
+.save-button-cad-com,
+.cancel-button-cad-com {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
     border: none;
     cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
 
 .save-button-cad-com {
-    background-color: #28a745;
-    color: white;
+    background-color: #22c55e;
+    color: #0b140d;
 }
 
-.save-button-cad-com:hover {
-    background-color: #218838;
+.save-button-cad-com:hover:not(:disabled) {
+    background-color: #4ade80;
+    transform: translateY(-1px);
 }
 
 .cancel-button-cad-com {
-    background-color: #dc3545;
-    color: white;
+    background-color: #27272a;
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.cancel-button-cad-com:hover {
-    background-color: #c82333;
+.cancel-button-cad-com:hover:not(:disabled) {
+    background-color: #3f3f46;
+}
+
+.save-button-cad-com kbd,
+.cancel-button-cad-com kbd {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: inherit;
+}
+
+.save-button-cad-com:disabled,
+.cancel-button-cad-com:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

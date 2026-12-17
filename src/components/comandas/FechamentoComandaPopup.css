@@ -1,106 +1,262 @@
 .popup-overlay-fechamento {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
 }
 
 .popup-content-fechamento {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  width: 400px;
-  position: relative;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #16161a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    padding: 24px 26px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #f4f4f5;
+    box-sizing: border-box;
 }
 
-h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  font-size: 1.8rem;
-  font-weight: 600;
+.fech-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.input-group-fechamento {
-  margin-bottom: 20px;
+.fech-title {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
 }
 
-label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-  color: #333;
-  font-size: 1rem;
-}
-
-select, textarea {
-  width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-  font-size: 1rem;
-  box-sizing: border-box;
-}
-
-select:focus, textarea:focus {
-  border-color: #4CAF50;
-  outline: none;
-}
-
-.payment-summary {
-  margin-top: 20px;
-  font-size: 16px;
-  text-align: left;
-}
-
-textarea {
-  resize: vertical;
-}
-
-button {
-  padding: 12px 20px;
-  margin: 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.3s ease;
-}
-
-.confirm-button-fechamento {
-  background-color: #4CAF50;
-  color: white;
-  width: 100%;
-}
-
-.confirm-button-fechamento:hover {
-  background-color: #45a049;
+.fech-comanda-badge {
+    display: inline-block;
+    background-color: rgba(243, 156, 18, 0.16);
+    border: 1px solid rgba(243, 156, 18, 0.35);
+    color: #f5b041;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
 }
 
 .close-button-fechamento {
-  background-color: #f44336;
-  color: white;
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e4e4e7;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.close-button-fechamento:hover:not(:disabled) {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.fech-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.fech-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.fech-summary-item span {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: #a1a1aa;
+    font-weight: 600;
+}
+
+.fech-summary-item strong {
+    font-size: 0.98rem;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.fech-green { color: #4ade80 !important; }
+.fech-red { color: #f87171 !important; }
+.fech-amber { color: #f5b041 !important; }
+
+.input-group-fechamento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fech-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f5b041;
+}
+
+.fech-label small {
+    text-transform: none;
+    color: #a1a1aa;
+    font-weight: 500;
+}
+
+.fech-payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.fech-payment-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background-color: #1e1e24;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #e4e4e7;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.fech-payment-btn kbd {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    color: #d4d4d8;
+    font-family: inherit;
+}
+
+.fech-payment-btn:hover:not(:disabled) {
+    background-color: #272730;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.fech-payment-btn.active {
+    background-color: rgba(34, 197, 94, 0.18);
+    border-color: #22c55e;
+    color: #4ade80;
+}
+
+.fech-payment-btn.active kbd {
+    background-color: #22c55e;
+    border-color: #22c55e;
+    color: #0b140d;
+}
+
+.fech-textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #1e1e24;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.fech-textarea:focus {
+    border-color: #f39c12;
+}
+
+.fech-error-message {
+    margin: 0;
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
 }
 
 .popup-buttons-fechamento {
-  text-align: center;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.error-message {
-  color: red;
-  font-size: 14px;
-  margin-bottom: 10px;
+.fech-cancel-btn,
+.confirm-button-fechamento {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.fech-cancel-btn {
+    background-color: #27272a;
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fech-cancel-btn:hover:not(:disabled) {
+    background-color: #3f3f46;
+}
+
+.confirm-button-fechamento {
+    background-color: #22c55e;
+    color: #0b140d;
+}
+
+.confirm-button-fechamento:hover:not(:disabled) {
+    background-color: #4ade80;
+    transform: translateY(-1px);
+}
+
+.fech-cancel-btn kbd,
+.confirm-button-fechamento kbd {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: inherit;
+}
+
+.fech-cancel-btn:disabled,
+.confirm-button-fechamento:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

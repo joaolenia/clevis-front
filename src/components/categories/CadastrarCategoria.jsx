@@ -1,72 +1,118 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './CadastrarCategoria.css';
 import { cadastrarCategoria } from '../../services/category/cadastrarCategoria';
 
 const CadastrarCategoria = ({ onClose, onSave }) => {
     const [nomeCategoria, setNomeCategoria] = useState('');
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null); 
+    const [error, setError] = useState(null);
 
-    const handleChange = (e) => {
-        setNomeCategoria(e.target.value);
-    };
+    const inputRef = useRef(null);
+
+    useEffect(() => {
+        inputRef.current?.focus();
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape' && !loading) {
+                e.preventDefault();
+                onClose();
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [onClose, loading]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (loading) return;
 
-        if (nomeCategoria.trim()) {
-            setLoading(true);
-            setError(null); 
+        const nomeLimpo = nomeCategoria.trim();
+        if (!nomeLimpo) {
+            setError('Por favor, insira um nome para a categoria.');
+            inputRef.current?.focus();
+            return;
+        }
 
-            try {
-                await cadastrarCategoria(nomeCategoria);
+        setLoading(true);
+        setError(null);
 
-                onSave(nomeCategoria); 
-                onClose(); 
-
-            } catch (err) {
-               
-                const erroMensagem = err.response?.data?.message || 'Erro ao cadastrar categoria';
-                setError(erroMensagem); 
-                console.error('Erro ao cadastrar categoria:', err);
-            } finally {
-                setLoading(false);
-            }
-        } else {
-            setError('Por favor, insira um nome para a categoria');
+        try {
+            await cadastrarCategoria(nomeLimpo);
+            onSave(nomeLimpo);
+            onClose();
+        } catch (err) {
+            const erroMensagem =
+                err.response?.data?.message || 'Erro ao cadastrar categoria.';
+            setError(erroMensagem);
+            console.error('Erro ao cadastrar categoria:', err);
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
-        <div className="popup-overlay-cad-cat">
-            <div className="popup-container-cad-cat">
+        <div
+            className="popup-overlay-cad-cat"
+            onClick={() => !loading && onClose()}
+        >
+            <div
+                className="popup-container-cad-cat"
+                onClick={(e) => e.stopPropagation()}
+            >
                 <div className="popup-header-cad-cat">
-                    <h3>Cadastrar Categoria</h3>
-                    <button className="close-button-cad-cat" onClick={onClose}>
-                        ✖️
+                    <div>
+                        <h3>Nova Categoria</h3>
+                        <span className="cad-cat-subtitle">
+                            Organize seus produtos no cardápio
+                        </span>
+                    </div>
+                    <button
+                        type="button"
+                        className="close-button-cad-cat"
+                        onClick={onClose}
+                        disabled={loading}
+                        title="Fechar (Esc)"
+                    >
+                        ✕
                     </button>
                 </div>
-                <form onSubmit={handleSubmit}>
+
+                <form onSubmit={handleSubmit} className="cad-cat-form">
                     <div className="input-container-cad-cat">
                         <label htmlFor="nomeCategoria">Nome da Categoria</label>
                         <input
+                            ref={inputRef}
                             type="text"
                             id="nomeCategoria"
                             value={nomeCategoria}
-                            onChange={handleChange}
-                            placeholder="Digite o nome da categoria"
-                            required
+                            onChange={(e) => {
+                                setNomeCategoria(e.target.value);
+                                if (error) setError(null);
+                            }}
+                            placeholder="Ex: Bebidas, Lanches, Porções..."
+                            disabled={loading}
+                            autoComplete="off"
                         />
                     </div>
 
-                    {error && <p className="error-message">{error}</p>}  
+                    {error && <p className="cad-cat-error">{error}</p>}
 
                     <div className="button-container-cad-cat">
-                        <button type="submit" className="save-button-cad-cat" disabled={loading}>
-                            {loading ? 'Salvando...' : 'Salvar'}
+                        <button
+                            type="button"
+                            className="cancel-button-cad-cat"
+                            onClick={onClose}
+                            disabled={loading}
+                        >
+                            Cancelar <kbd>Esc</kbd>
                         </button>
-                        <button type="button" className="cancel-button-cad-cat" onClick={onClose}>
-                            Cancelar
+                        <button
+                            type="submit"
+                            className="save-button-cad-cat"
+                            disabled={loading}
+                        >
+                            {loading ? 'Salvando...' : 'Salvar'} <kbd>Enter</kbd>
                         </button>
                     </div>
                 </form>

@@ -1,23 +1,49 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './FechamentoComandaPopup.css';
 import { criarVenda, adicionarItensVenda } from '../../services/sales/ConfirmVenda';
 
-const formasPagamento = ['DINHEIRO','PIX','CARTÃO(Débito)', 'CARTÃO(Crédito)', 'VR','COMANDA DIVIDIDA'];
+const formasPagamento = [
+    'DINHEIRO',
+    'PIX',
+    'CARTÃO(Débito)',
+    'CARTÃO(Crédito)',
+    'VR',
+    'COMANDA DIVIDIDA',
+];
 
-const FechamentoComandaPopup = ({ items, total, desconto, troco, pago, observacaoComanda, name, comandaId, onClose, onConfirm }) => {
-    const IdComanda = comandaId;
+const formatarMoeda = (valor) =>
+    (Number(valor) || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+    });
+
+const FechamentoComandaPopup = ({
+    items,
+    total,
+    desconto,
+    troco,
+    pago,
+    observacaoComanda,
+    name,
+    comandaId,
+    onClose,
+    onConfirm,
+}) => {
     const [formaPagamento, setFormaPagamento] = useState('');
     const [observacao, setObservacao] = useState('');
     const [error, setError] = useState('');
-    const [isLoading, setIsLoading] = useState(false); // Estado para bloquear o botão
+    const [isLoading, setIsLoading] = useState(false);
 
-    const handleConfirm = () => {
+    const handleConfirm = useCallback(() => {
+        if (isLoading) return;
+
         if (!formaPagamento) {
             setError('Selecione uma forma de pagamento.');
             return;
         }
 
-        setIsLoading(true); 
+        setError('');
+        setIsLoading(true);
 
         const vendaData = {
             formaPagamento,
@@ -32,73 +58,177 @@ const FechamentoComandaPopup = ({ items, total, desconto, troco, pago, observaca
 
         criarVenda(vendaData)
             .then((id) => {
-                console.log('Venda criada com ID:', id);
-                const itensVendidos = items.map(item => ({
+                const itensVendidos = items.map((item) => ({
                     nome: item.name,
                     quantidade: item.quantity,
                     preco: item.price,
                     observacao: item.observation || '',
                 }));
 
-                return adicionarItensVenda(id, IdComanda, itensVendidos); 
+                return adicionarItensVenda(id, comandaId, itensVendidos);
             })
             .then(() => {
-                console.log('Itens adicionados à venda com sucesso');
-                setIsLoading(false); 
+                setIsLoading(false);
                 onConfirm();
             })
-            .catch((error) => {
-                console.error('Erro ao criar a venda ou adicionar os itens:', error);
+            .catch((err) => {
+                console.error('Erro ao criar a venda ou adicionar os itens:', err);
                 setError('Houve um erro ao tentar finalizar a comanda.');
-                setIsLoading(false); 
+                setIsLoading(false);
             });
-    };
+    }, [
+        isLoading,
+        formaPagamento,
+        total,
+        pago,
+        troco,
+        desconto,
+        observacao,
+        name,
+        observacaoComanda,
+        items,
+        comandaId,
+        onConfirm,
+    ]);
+
+    // Atalhos: teclas 1-6 selecionam forma de pagamento, Enter confirma, Esc fecha
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (isLoading) return;
+
+            const digitandoObs = e.target?.tagName === 'TEXTAREA';
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                onClose();
+                return;
+            }
+
+            if (!digitandoObs) {
+                const idx = Number(e.key) - 1;
+                if (idx >= 0 && idx < formasPagamento.length) {
+                    e.preventDefault();
+                    setFormaPagamento(formasPagamento[idx]);
+                    setError('');
+                } else if (e.key === 'Enter' && formaPagamento) {
+                    e.preventDefault();
+                    handleConfirm();
+                }
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isLoading, formaPagamento, handleConfirm, onClose]);
 
     return (
-        <div className="popup-overlay-fechamento">
-            <div className="popup-content-fechamento">
-                <button className="close-button-fechamento" onClick={onClose} disabled={isLoading}>
-                    X
-                </button>
-                <h2>Finalizar Comanda</h2>
-
-                {error && <p className="error-message">{error}</p>}
-
-                <div className="input-group-fechamento">
-                    <label htmlFor="formaPagamento">Forma de Pagamento:</label>
-                    <select
-                        id="formaPagamento"
-                        value={formaPagamento}
-                        onChange={(e) => setFormaPagamento(e.target.value)}
+        <div
+            className="popup-overlay-fechamento"
+            onClick={() => !isLoading && onClose()}
+        >
+            <div
+                className="popup-content-fechamento"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <div className="fech-header">
+                    <div>
+                        <h2 className="fech-title">Finalizar Comanda</h2>
+                        {name && <span className="fech-comanda-badge">{name}</span>}
+                    </div>
+                    <button
+                        type="button"
+                        className="close-button-fechamento"
+                        onClick={onClose}
                         disabled={isLoading}
+                        title="Fechar (Esc)"
                     >
-                        <option value="">Selecione uma forma de pagamento</option>
+                        ✕
+                    </button>
+                </div>
+
+                {/* Resumo de valores */}
+                <div className="fech-summary-grid">
+                    <div className="fech-summary-item">
+                        <span>Total</span>
+                        <strong className="fech-green">{formatarMoeda(total)}</strong>
+                    </div>
+                    <div className="fech-summary-item">
+                        <span>Desconto</span>
+                        <strong className="fech-red">
+                            {formatarMoeda(desconto || 0)}
+                        </strong>
+                    </div>
+                    <div className="fech-summary-item">
+                        <span>Pago</span>
+                        <strong>{formatarMoeda(pago || 0)}</strong>
+                    </div>
+                    <div className="fech-summary-item">
+                        <span>Troco</span>
+                        <strong className="fech-amber">
+                            {formatarMoeda(Math.max(0, troco || 0))}
+                        </strong>
+                    </div>
+                </div>
+
+                {error && <p className="fech-error-message">{error}</p>}
+
+                {/* Seleção rápida de forma de pagamento */}
+                <div className="input-group-fechamento">
+                    <label className="fech-label">
+                        Forma de Pagamento <small>(ou pressione 1–6)</small>
+                    </label>
+                    <div className="fech-payment-grid">
                         {formasPagamento.map((forma, index) => (
-                            <option key={index} value={forma}>
-                                {forma}
-                            </option>
+                            <button
+                                key={forma}
+                                type="button"
+                                className={`fech-payment-btn ${
+                                    formaPagamento === forma ? 'active' : ''
+                                }`}
+                                onClick={() => {
+                                    setFormaPagamento(forma);
+                                    setError('');
+                                }}
+                                disabled={isLoading}
+                            >
+                                <kbd>{index + 1}</kbd>
+                                <span>{forma}</span>
+                            </button>
                         ))}
-                    </select>
+                    </div>
                 </div>
 
                 <div className="input-group-fechamento">
-                    <label htmlFor="observacao">Observação (opcional):</label>
+                    <label htmlFor="observacao-fechamento" className="fech-label">
+                        Observação da Venda (opcional)
+                    </label>
                     <textarea
-                        id="observacao"
+                        id="observacao-fechamento"
+                        className="fech-textarea"
                         value={observacao}
                         onChange={(e) => setObservacao(e.target.value)}
-                        placeholder="Digite aqui"
+                        placeholder="Alguma observação sobre o fechamento..."
                         disabled={isLoading}
                     />
                 </div>
 
                 <div className="popup-buttons-fechamento">
                     <button
+                        type="button"
+                        className="fech-cancel-btn"
+                        onClick={onClose}
+                        disabled={isLoading}
+                    >
+                        Cancelar <kbd>Esc</kbd>
+                    </button>
+                    <button
+                        type="button"
                         className="confirm-button-fechamento"
                         onClick={handleConfirm}
-                        disabled={isLoading} 
+                        disabled={isLoading}
                     >
-                        {isLoading ? 'Finalizando...' : 'Confirmar'}
+                        {isLoading ? 'Finalizando...' : 'Confirmar Fechamento'}{' '}
+                        <kbd>Enter</kbd>
                     </button>
                 </div>
             </div>
