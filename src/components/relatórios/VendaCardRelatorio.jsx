@@ -6,6 +6,19 @@ const formatarMoeda = (valor) =>
     currency: 'BRL',
   });
 
+const formatarDataHora = (dataHora) => {
+  if (!dataHora) return '—';
+  const parsed = new Date(dataHora);
+  if (isNaN(parsed.getTime())) return String(dataHora);
+  return parsed.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
 const getClassePagamento = (forma = '') => {
   const f = forma.toLowerCase();
   if (f.includes('pix')) return 'badge-pix';
@@ -44,11 +57,9 @@ const VendaCardRelatorio = ({
             </span>
           </div>
 
-          {venda.data && (
-            <span className="rel-venda-date">
-              {new Date(venda.data).toLocaleString('pt-BR')}
-            </span>
-          )}
+          <span className="rel-venda-date">
+            Data: {formatarDataHora(venda.dataHora)}
+          </span>
         </div>
 
         <div className="rel-venda-values">
